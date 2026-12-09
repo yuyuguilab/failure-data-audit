@@ -1,14 +1,14 @@
 [English](README.md) | **简体中文**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23355929.svg)](https://doi.org/10.5281/zenodo.23355929)
+
 # 成功给方向，失败给精度：大模型训练中失败数据的结构化审计
 
-*余玉桂 · 余玉桂战略研究室 · they4897@gmail.com*
+**余玉桂**（余玉桂战略研究室）
 
-**[阅读中文版论文 (PDF)](paper_zh.pdf) · [English paper](paper.pdf) · [编码手册](docs-codebook.md) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23355929.svg)](https://doi.org/10.5281/zenodo.23355929)**
+**[阅读中文版论文 (PDF)](paper_zh.pdf) · [English paper](paper.pdf) · [编码手册](docs-codebook.md)**
 
-## 摘要
-
-当前大模型的训练流水线几乎完全建立在“成功”之上：拒绝采样微调只保留验证通过的轨迹，蒸馏只发布通过的 rollout，偏好优化把失败压缩成偏好对的被拒绝侧。而独立证据（困难负样本对比学习、过程监督错误标注、错误-修正微调如 LEMA）一致表明：显式标注并加以反思的失败数据，恰好改进当前模型最弱的两个维度——**泛化与校准**。
+[AGI 人本拟合论](https://github.com/yuyuguilab/practice-fitting-theory)纲领中失败数据论述的证据基础。当前大模型的训练流水线几乎完全建立在“成功”之上：拒绝采样微调只保留验证通过的轨迹，蒸馏只发布通过的 rollout，偏好优化把失败压缩成偏好对的被拒绝侧。而独立证据（困难负样本对比学习、过程监督错误标注、错误-修正微调如 LEMA）一致表明：显式标注并加以反思的失败数据，恰好改进当前模型最弱的两个维度——**泛化与校准**。
 
 本文对**两个层级共 33 个单元**进行审计（公开训练数据集与开源配方 28 个 + 2026 年五家前沿流水线：GPT-6 Astra、Claude Opus 5.5、GLM-5.3、MiMo-V2.6、DeepSeek-V4.1-Flash），使用五级序数生命周期编码：**L0 丢弃 / L1 影子 / L2 瞬时 / L3 组件 / L4 一等公民**（定位+归因+反思三要素规模化）。
 
@@ -23,7 +23,17 @@
 
 **信度**：预注册盲法重编码（分层 20% 样本：语料 A 六单元＋一条完整前沿＋同一脉络下三个文献单元；全新独立 AI 编码者，种子 20261121）在 74 个判定上取得原始一致率 0.838、Cohen's κ = 0.818（门槛 0.70；主码单独 0.900/0.841）。数据与计算脚本：`analysis/kappa_recoding_v1.json`。
 
-## 仓库结构
+## 编译
+
+```bash
+cd analysis && python3 coding_data.py   # 从内嵌编码记录重建全部表格与图
+tectonic paper.tex                      # 重编译英文 PDF
+tectonic paper_zh.tex                   # 重编译中文 PDF
+```
+
+`analysis/coding_data.py` 中每条编码决策都附支撑引句、来源 URL 与置信度分级（一手/转引）。所有结论限定于*已披露实践*：未披露 ≠ 不存在。
+
+## 版本
 
 ```
 paper.pdf / paper_zh.pdf      # 英文/中文论文（编译产物）
@@ -37,32 +47,23 @@ analysis/coding_data.py       # 全部 44 条机制级编码记录 + 可复现�
 analysis/output/              # CSV 编码表
 ```
 
-## 复现
-
-```bash
-cd analysis && python3 coding_data.py   # 从内嵌编码记录重建全部表格与图
-tectonic paper.tex                      # 重编译英文 PDF
-tectonic paper_zh.tex                   # 重编译中文 PDF
-```
-
-`analysis/coding_data.py` 中每条编码决策都附支撑引句、来源 URL 与置信度分级（一手/转引）。所有结论限定于*已披露实践*：未披露 ≠ 不存在。
-
 ## 引用
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23355929.svg)](https://doi.org/10.5281/zenodo.23355929)
 
 ```bibtex
 @article{yu2026failuredata,
   title   = {Success Provides Direction, Failure Provides Precision:
              A Structured Audit of Failure Data in LLM Training},
   author  = {Yugui Yu},
-  journal = {YYG Strategy Lab, preprint},
+  journal = {Zenodo},
   year    = {2026},
-  month   = {10},
   doi     = {10.5281/zenodo.23355929},
-  url     = {https://github.com/yuyuguilab/failure-data-audit}
+  url     = {https://doi.org/10.5281/zenodo.23355929}
 }
 ```
+
+## 同纲领论文
+
+本审计是两项后续研究的证据基础：AGI 人本拟合论（human-referential fitting theory）（[概念 DOI 10.5281/zenodo.23391808](https://doi.org/10.5281/zenodo.23391808)，[GitHub](https://github.com/yuyuguilab/practice-fitting-theory)）与实践拟合数据方法论（[GitHub](https://github.com/yuyuguilab/practice-fitting-methodology)）。
 
 ## 许可
 

@@ -1,14 +1,14 @@
 **English** | [简体中文](README.zh-CN.md)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23355929.svg)](https://doi.org/10.5281/zenodo.23355929)
+
 # Success Provides Direction, Failure Provides Precision: A Structured Audit of Failure Data in LLM Training
 
-*Yugui Yu · YYG Strategy Lab · they4897@gmail.com*
+**Yugui Yu** (YYG Strategy Lab)
 
-**[Read the paper (PDF)](paper.pdf) · [中文版论文](paper_zh.pdf) · [Codebook](docs-codebook.md) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23355929.svg)](https://doi.org/10.5281/zenodo.23355929)**
+**[Read the paper (PDF)](paper.pdf) · [中文版论文](paper_zh.pdf) · [Codebook](docs-codebook.md)**
 
-## Abstract
-
-Training pipelines for large language models are overwhelmingly built on success: rejection-sampling fine-tuning keeps only verified-correct trajectories, distillation releases only passing rollouts, and preference optimization reduces failure to the rejected side of a preference pair. Meanwhile, independent evidence—from hard-negative contrastive learning, process-supervision error annotation, and error-correction fine-tuning (e.g., LEMA)—shows that failure data, when explicitly annotated and reflected upon, improves precisely the two weakest dimensions of current models: generalization and calibration.
+The evidence base for the [human-referential fitting theory](https://github.com/yuyuguilab/practice-fitting-theory) program's account of failure data. Training pipelines for large language models are overwhelmingly built on success: rejection-sampling fine-tuning keeps only verified-correct trajectories, distillation releases only passing rollouts, and preference optimization reduces failure to the rejected side of a preference pair. Meanwhile, independent evidence—from hard-negative contrastive learning, process-supervision error annotation, and error-correction fine-tuning (e.g., LEMA)—shows that failure data, when explicitly annotated and reflected upon, improves precisely the two weakest dimensions of current models: generalization and calibration.
 
 This paper asks whether the industry is closing that gap. We audit **33 units across two layers**—public training datasets and open recipes (28 units), plus the five flagship pipelines disclosed in autumn 2026 (GPT-6 Astra, Claude Opus 5.5, GLM-5.3, MiMo-V2.6, DeepSeek-V4.1-Flash)—using a five-level ordinal lifecycle codebook: **L0 discarded / L1 shadow / L2 transient / L3 component / L4 first-class citizen** (error localization + attribution + reflection at scale).
 
@@ -23,7 +23,17 @@ The paper closes with a roadmap for making failure data a first-class citizen: c
 
 **Reliability.** The pre-registered blind recoding of a stratified 20% sample (six Corpus-A units, one complete flagship, one literature family; fresh independent AI coder, seed 20261121) returned raw agreement 0.838 and Cohen's κ = 0.818 over 74 decisions (threshold 0.70; main code alone 0.900/0.841). Data and computation script: `analysis/kappa_recoding_v1.json`.
 
-## Repository Structure
+## Build
+
+```bash
+cd analysis && python3 coding_data.py   # regenerates all tables + figures from embedded coding records
+tectonic paper.tex                      # rebuild English PDF
+tectonic paper_zh.tex                   # rebuild Chinese PDF
+```
+
+Every coding decision in `analysis/coding_data.py` carries its supporting quotation, source URL, and confidence tier (primary/secondary). All conclusions are limited to *disclosed practice*: non-disclosure ≠ non-existence.
+
+## Contents
 
 ```
 paper.pdf / paper_zh.pdf      # English & Chinese manuscripts (compiled)
@@ -37,34 +47,21 @@ analysis/coding_data.py       # All 44 mechanism-level coding records + reproduc
 analysis/output/              # CSV coding tables
 ```
 
-## Reproduce
-
-```bash
-cd analysis && python3 coding_data.py   # regenerates all tables + figures from embedded coding records
-tectonic paper.tex                      # rebuild English PDF
-tectonic paper_zh.tex                   # rebuild Chinese PDF
-```
-
-Every coding decision in `analysis/coding_data.py` carries its supporting quotation, source URL, and confidence tier (primary/secondary). All conclusions are limited to *disclosed practice*: non-disclosure ≠ non-existence.
-
-## Citation
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23355929.svg)](https://doi.org/10.5281/zenodo.23355929)
+## Cite
 
 ```bibtex
 @article{yu2026failuredata,
   title   = {Success Provides Direction, Failure Provides Precision:
              A Structured Audit of Failure Data in LLM Training},
   author  = {Yugui Yu},
-  journal = {YYG Strategy Lab, preprint},
+  journal = {Zenodo},
   year    = {2026},
-  month   = {10},
   doi     = {10.5281/zenodo.23355929},
-  url     = {https://github.com/yuyuguilab/failure-data-audit}
+  url     = {https://doi.org/10.5281/zenodo.23355929}
 }
 ```
 
-## Companion papers
+## Related in this program
 
 This audit is the evidence base for two companion studies: the human-referential fitting theory of AGI (AGI 人本拟合论) ([concept DOI 10.5281/zenodo.23391808](https://doi.org/10.5281/zenodo.23391808), [GitHub](https://github.com/yuyuguilab/practice-fitting-theory)) and the practice-fitting data methodology ([GitHub](https://github.com/yuyuguilab/practice-fitting-methodology)).
 
