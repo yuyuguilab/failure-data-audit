@@ -39,8 +39,6 @@ Every coding decision in `analysis/coding_data.py` carries its supporting quotat
 paper.pdf / paper_zh.pdf      # English & Chinese manuscripts (compiled)
 paper.tex / paper_zh.tex      # LaTeX sources
 paper.bbl / references.bib    # 45 references
-04_manuscript.md              # English manuscript (Markdown)
-04_manuscript_zh.md           # Chinese manuscript (Markdown)
 docs-codebook.md              # Audit protocol + L0-L4 codebook
 figures/                      # Fig 1 lifecycle framework, Fig 2 distributions
 analysis/coding_data.py       # All 44 mechanism-level coding records + reproducible tables/figures

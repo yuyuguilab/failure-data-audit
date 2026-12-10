@@ -39,8 +39,6 @@ tectonic paper_zh.tex                   # 重编译中文 PDF
 paper.pdf / paper_zh.pdf      # 英文/中文论文（编译产物）
 paper.tex / paper_zh.tex      # LaTeX 源码
 paper.bbl / references.bib    # 45 条参考文献
-04_manuscript.md              # 英文版（Markdown）
-04_manuscript_zh.md           # 中文版（Markdown）
 docs-codebook.md              # 审计协议 + L0-L4 编码手册
 figures/                      # 图 1 生命周期框架、图 2 分布对比
 analysis/coding_data.py       # 全部 44 条机制级编码记录 + 可复现表格/图表
