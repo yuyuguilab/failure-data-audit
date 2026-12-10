@@ -2,28 +2,36 @@
   "title": "Success Provides Direction, Failure Provides Precision: A Structured Audit of Failure Data in LLM Training（成功给方向，失败给精度：大模型训练中失败数据的结构化审计）",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "<p>This repository contains the manuscripts, audit protocol, codebook, and reproducible coding data for a structured audit of failure-data practice in LLM training. We audit 33 units across two layers — public training datasets and open recipes (28 units), plus the five flagship pipelines disclosed in 2026 (GPT-6 Astra, Claude Opus 5.5, GLM-5.3, MiMo-V2.6, DeepSeek-V4.1-Flash) — using a five-level ordinal lifecycle codebook: L0 discarded / L1 shadow / L2 transient / L3 component / L4 first-class citizen (error localization + attribution + reflection at scale).</p><p>Key findings: the L4 tier is vacant (0/33); mainstream open recipes reach no higher than L2 (0/15 at L3 or above, SFT layer 7/7 L0); the 2026 flagships show a generational shift (4/5 at L3, ordinal median L1 to L3); and the vehicle of failure signals is migrating from preference pairs (6/15 mainstream units) to RL environments and audit loops (0/14 flagship mechanisms). Includes English and Chinese manuscripts, the L0-L4 codebook, and machine-readable coding records (44 mechanism-level entries with supporting quotations, source URLs, and confidence tiers).</p><p>v1.2.0 (2026-10-20): bilingual quality revision under the program's consolidated editing rubric. Fixes: a rendered κ placeholder and a bibliography TODO (both removed in favor of a proper reporting commitment); a factual error (PRMBench sample count 11,000 → ~6,200); an internal date contradiction (flagship disclosure window February–October 2026, per the GLM-5 report arXiv:2602.15763); cohort labels unified to 2023–25; dangling RQ references removed; the PRS dangling modifier; grammar in the AI-assistance disclosure; availability statements updated with the permanent repository and DOI; bibliography audit-jargon notes cleaned; Chinese edition line-edited across translationese categories (broken clauses, coined compounds, terminology drift 单位→单元, cohort names); README gains companion-paper links to the theory and methodology repos. No changes to any coded result: all statistics, tables, and Fisher p-values verified unchanged (12/12 recomputed).</p><p>v1.3.0 (2026-11-21): the pre-registered blind recoding has been executed and the single-coder limitation is resolved with a number. A fresh, independent AI coding agent (access limited to the frozen codebook and the primary sources) re-coded a stratified 20% sample — six Corpus-A units, one complete flagship with all its mechanisms, and one literature family of three units (seed 20261121): raw agreement 0.838 and Cohen's kappa = 0.818 over 74 decisions, above the pre-registered threshold of 0.70 (lifecycle main code alone: 0.900 / 0.841). The recoding data, sampling seed, and computation script are released in analysis/. Also in this version, from a full bilingual review with external citation verification: a corrected attribution for the July 2026 WAIC remark (Fudan vice president Yugang Jiang; the error-notebook metaphor is the paper's own, not the speaker's), four citation metadata fixes (Hertwig DOI, GLM-4.5 title, DeepSeek quote verbatim form, OpenR1 repository URL), a factual fix (PRMBench sample count 11,000 to roughly 6,200), terminology unified across the paper family (前沿流水线; 方法族 to 研究脉络), the AI-assistance disclosure section removed per the program's writing discipline, title-block date lines removed, and roughly one hundred Chinese prose and punctuation fixes. The one main-code disagreement (GPT-6 Astra at L3 under the blind reading rather than L2) is reported alongside the original and would strengthen, not weaken, the generational contrast. All headline empirical numbers unchanged (N=33, 0/33, 0/15, 0/14).</p>",
+  "description": "A durable intuition from human learning has no systematic counterpart in large language model (LLM) training data: students keep error notebooks because mistakes, once explained, sharpen reasoning far more than repeated successes do. We formalize this intuition as a testable claim: success examples provide direction, while attributed failure examples provide precision, because each explained failure contracts the space of plausible policies. To measure how far current practice stands from this ideal, we audited how training pipelines actually treat failure data, coding 33 evidence units (28 open-source datasets and recipes; five 2026 flagship pipelines) with a five-level lifecycle codebook (L0 discard, L1 shadow, L2 transient, L3 component, L4 first-class) plus six sub-dimensions. The L4 tier, failure data combining error annotation, causal attribution, and reflective correction at scale under a public methodology, is vacant: 0/33 units. Mainstream 2023–25 recipes top out at transient gradients: 0/15 reach L3 or above, and all seven SFT-stage units are pure L0. By contrast, four of five 2026 flagships operate explicit failure-data components (cohort median L3), and the failure-signal vehicle is migrating from preference pairs (6/15 mainstream units; 0/14 flagship mechanisms) to RL environments and audit loops. Failure data with all three elements exists in exactly one unit (1/33). We argue that, within the audited disclosure layer, failure data is a proven but unclaimed methodology, and we specify the components required to make it a first-class citizen.",
   "creators": [
     {
-      "name": "Yugui Yu",
+      "name": "Yu, Yugui",
       "affiliation": "YYG Strategy Lab",
-      "orcid": "https://orcid.org/0009-0001-7217-4179"
+      "orcid": "0009-0001-7217-4179"
     }
   ],
   "keywords": [
-    "large language models",
-    "training data",
     "failure data",
-    "negative samples",
     "learning from mistakes",
+    "error-annotated data",
+    "post-training",
+    "RLVR",
+    "data curation",
+    "large language models",
+    "LLM",
+    "training data",
+    "negative samples",
     "process supervision",
     "reinforcement learning from verifiable rewards",
+    "reward hacking",
+    "preference alignment",
     "generalization",
     "calibration",
     "data audit",
     "大语言模型",
     "失败数据",
     "错题本",
+    "后训练",
     "训练数据审计"
   ],
   "license": "cc-by-4.0",
@@ -34,11 +42,6 @@
       "identifier": "https://github.com/yuyuguilab/failure-data-audit",
       "relation": "isSupplementTo",
       "resource_type": "dataset"
-    },
-    {
-      "identifier": "https://yuyuguilab.github.io/",
-      "relation": "references",
-      "resource_type": "publication"
     },
     {
       "identifier": "10.5281/zenodo.23391808",
@@ -52,5 +55,14 @@
     }
   ],
   "notes": "Code in analysis/ is licensed MIT; manuscripts, codebook, figures, and coding data are CC BY 4.0. Author contact: they4897@gmail.com. All audit conclusions are limited to disclosed practice; every coding decision carries its supporting quotation and source URL.",
-  "version": "v1.3.0"
+  "version": "v1.4.0",
+  "additional_descriptions": [
+    {
+      "description": "人类学习中有一个经久不衰的直觉：学生坚持整理错题本，因为错误一经讲解，其磨砺作用远超重复的成功。这一直觉在大语言模型（LLM）训练数据中尚无系统化的对应物。我们将这一直觉形式化为一个可检验的主张：成功样本提供方向，归因后的失败样本提供精度，因为每一个被解释的失败都收窄了可能策略的空间。为衡量当前实践距离这一理想有多远，我们审计了训练流水线实际如何对待失败数据，用一套五级生命周期编码手册（L0 丢弃、L1 影子、L2 瞬时、L3 组件、L4 一等公民）外加六个子维度，对 33 个证据单元（28 个开源数据集与训练配方；5 条 2026 年发布的前沿流水线）进行了编码。L4 级完全空缺：0/33 个单元。没有任何单元以规模化方式同时具备错误标注、因果归因与反思性修正，并将其作为公开方法论发布。2023--25 年的主流配方最高只到瞬时梯度：0/15 达到 L3 或以上，且全部 7 个 SFT 阶段单元均为纯 L0。与之相对，五条 2026 年前沿流水线中有四条运行显式的失败数据组件（队列中位数为 L3），且失败信号的载体正从偏好对（6/15 个主流单元）向 RL 环境与审计回路迁移（0/14 个前沿机制）。三要素齐备的失败数据恰好只存在于一个单元（1/33）。我们论证：在所审计的披露层之内，失败数据是一项已被证明却无人认领的方法论，并具体给出使其成为一等公民所需的组件。",
+      "type": {
+        "id": "abstract"
+      },
+      "lang": "zho"
+    }
+  ]
 }
