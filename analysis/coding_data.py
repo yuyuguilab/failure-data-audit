@@ -709,6 +709,7 @@ ax.annotate("L4 vacant across the entire audit\n(key finding: supports gap claim
                             shrinkA=2, shrinkB=0))
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig1_lifecycle_framework.png"), dpi=300)
+fig.savefig(os.path.join(FIG, "fig1_lifecycle_framework.pdf"))
 plt.close(fig)
 print("wrote fig1")
 
@@ -744,6 +745,7 @@ ax.text(0.99, 0.02, "Numbers above bars = unit counts. L4 = 0 across all 33 unit
         transform=ax.transAxes, ha="right", va="bottom", fontsize=7, color="#555555")
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig2_level_distribution.png"), dpi=300)
+fig.savefig(os.path.join(FIG, "fig2_level_distribution.pdf"))
 plt.close(fig)
 print("wrote fig2")
 
