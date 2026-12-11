@@ -55,7 +55,7 @@
     }
   ],
   "notes": "Code in analysis/ is licensed MIT; manuscripts, codebook, figures, and coding data are CC BY 4.0. Author contact: they4897@gmail.com. All audit conclusions are limited to disclosed practice; every coding decision carries its supporting quotation and source URL.",
-  "version": "v1.4.0",
+  "version": "v1.4.1",
   "additional_descriptions": [
     {
       "description": "人类学习中有一个经久不衰的直觉：学生坚持整理错题本，因为错误一经讲解，其磨砺作用远超重复的成功。这一直觉在大语言模型（LLM）训练数据中尚无系统化的对应物。我们将这一直觉形式化为一个可检验的主张：成功样本提供方向，归因后的失败样本提供精度，因为每一个被解释的失败都收窄了可能策略的空间。为衡量当前实践距离这一理想有多远，我们审计了训练流水线实际如何对待失败数据，用一套五级生命周期编码手册（L0 丢弃、L1 影子、L2 瞬时、L3 组件、L4 一等公民）外加六个子维度，对 33 个证据单元（28 个开源数据集与训练配方；5 条 2026 年发布的前沿流水线）进行了编码。L4 级完全空缺：0/33 个单元。没有任何单元以规模化方式同时具备错误标注、因果归因与反思性修正，并将其作为公开方法论发布。2023--25 年的主流配方最高只到瞬时梯度：0/15 达到 L3 或以上，且全部 7 个 SFT 阶段单元均为纯 L0。与之相对，五条 2026 年前沿流水线中有四条运行显式的失败数据组件（队列中位数为 L3），且失败信号的载体正从偏好对（6/15 个主流单元）向 RL 环境与审计回路迁移（0/14 个前沿机制）。三要素齐备的失败数据恰好只存在于一个单元（1/33）。我们论证：在所审计的披露层之内，失败数据是一项已被证明却无人认领的方法论，并具体给出使其成为一等公民所需的组件。",
