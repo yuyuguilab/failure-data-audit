@@ -65,8 +65,7 @@ Yupu Hao, Zhuoran Jin, Huanxuan Liao, Kang Liu, and Jun Zhao.
   supervisory signals fix it, 2026.
 \newblock PRS. Key Laboratory of Cognition and Decision Intelligence Complex
   Systems, Institute of Automation, CAS. Reflection-report analyzer:
-  gpt-5-mini. Headline numbers: BFCL-V3 25.75 vs GRPO 3.50 (+22.25 points);
-  ACEBench double-unseen 12.00 vs SFT 0.00.
+  gpt-5-mini. Headline numbers: BFCL-V3 25.75 vs GRPO 3.50 (+22.25 points).
 
 \bibitem[Yang et~al.(2024)Yang, Ding, Huang, Cen, Song, Xu, Dong, and
   Tang]{yang2024negsampling}
