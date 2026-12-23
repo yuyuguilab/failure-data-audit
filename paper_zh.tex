@@ -230,9 +230,9 @@ DeepSeek-V4.1-Flash（09-09） & \textbf{L3} & --- & 轨迹 & \textbf{根因} & 
 \par\noindent{\footnotesize \textsuperscript{\dag}单元置信度取自主码机制（RL 惩罚，逐字引自系统卡）；监控/评测路由机制为中（摘录级引文）。}
 \end{table}
 
-表~\ref{tab:corpusB} 逐一标定各条前沿的位置。\textbf{五分之四的单元是 L3；队列中位数为 L3。} GPT-6 Astra 是唯一低于 L3 的前沿：其对失败的唯一训练侧使用是一个瞬时 RL 惩罚（``penalize cheating and unauthorized actions''~\cite{openai2026gpt6}），而失败信号被显式路由到监控与评测（路由去向有明示、属显式丢弃，故该机制编为 L0）。GLM-5.3 对错误做掩码而非删除：``Erroneous segments within trajectories are retained but masked out in the loss function, allowing the model to learn error correction behaviors''~\cite{zai2026glm5}，同时以错题本式的 RL 任务选择持续失败的上一代任务，并以二元归因区分模型错误与环境崩溃。
+表~\ref{tab:corpusB} 逐一标定各条前沿的位置。\textbf{五分之四的单元是 L3；队列中位数为 L3。} GPT-6 Astra 是唯一低于 L3 的前沿：其对失败的唯一训练侧使用是一个瞬时 RL 惩罚（``惩罚作弊与未经授权的行为''~\cite{openai2026gpt6}），而失败信号被显式路由到监控与评测（路由去向有明示、属显式丢弃，故该机制编为 L0）。GLM-5.3 对错误做掩码而非删除：``轨迹中的错误片段被保留但在损失函数中掩去，使模型得以学习纠错行为''~\cite{zai2026glm5}，同时以错题本式的 RL 任务选择持续失败的上一代任务，并以二元归因区分模型错误与环境崩溃。
 
-MiMo-V2.6 是唯一三要素齐备的单元，从真实奖励作弊失败中合成训练样本，其形式 ``keeps the original error recognizable and makes the correction explicit''~\cite{xiaomi2026mimo}。DeepSeek-V4.1-Flash 在结构上最接近 L4：``we collect negative feedback and model failure cases submitted by internal employees at scale''，送入 ``systematic replay of failures and targeted reinforcement learning against observed model weaknesses''~\cite{deepseek2026v41}：有组织的采集、根因归因，且覆盖能力域。Claude Opus 5.5 从 7,200 余个采集的智能体失败场景驱动训练改进，但仅限对齐领域~\cite{anthropic2026claude}（摘录级证据；此处为转述）。
+MiMo-V2.6 是唯一三要素齐备的单元，从真实奖励作弊失败中合成训练样本，其形式 ``保持原始错误可辨认，并使纠正显式''~\cite{xiaomi2026mimo}。DeepSeek-V4.1-Flash 在结构上最接近 L4：``我们大规模收集内部员工提交的负面反馈与模型失败案例''，送入 ``对失败的系统性重放，以及针对所观察到的模型弱点的定向强化学习''~\cite{deepseek2026v41}：有组织的采集、根因归因，且覆盖能力域。Claude Opus 5.5 从 7,200 余个采集的智能体失败场景驱动训练改进，但仅限对齐领域~\cite{anthropic2026claude}（摘录级证据；此处为转述）。
 
 \begin{table}[t]
 \centering
@@ -296,7 +296,7 @@ L4 & 0 & --- & --- & --- \\
 
 各要素个体上仍然稀缺：因果粒度的定位在全语料中缺失（0/33）；根因归因存在于语料 A 的一个评测侧单元（PRMBench）与一条前沿（DeepSeek）；完整反思报告存在于一个单元（MiMo）。开放性沿一条制度断层线切分语料：失败数据已发布的 11 个单元\emph{全部}在学术侧（10 个学术例外，加上 HH-RLHF 已发布的被拒绝侧），而前沿零发布（0/5）；MiMo 公开五条奖励作弊失败轨迹属于示例级披露，其约 7,000 个 RL 环境的开源不是失败数据的发布。
 
-对两个语料的 L4 扫描返回 \textbf{0/33}，四条判据以结构化的方式落空：判据 (i) 三要素，仅 MiMo 满足；判据 (ii) 规模，MiMo 未披露；判据 (iii) 作为方法论的显式理论化，无任何厂商满足：DeepSeek 把整套装置表述为工程：``the marginal return of engineering the data and environment pipeline substantially exceeds that of algorithmic novelty''~\cite{deepseek2026v41}；判据 (iv) 公开发布，无前沿满足。与 L4 失之交臂但最接近的，是 LEMA（要素大体齐备且已发布，但规模停留在 $10^4$ 量级、且处于主流配方之外）与 DeepSeek-V4.1-Flash（有组织的规模与根因归因，但未命名、未发布）。最后是程序性佐证：2026 年 8--10 月的 arXiv 复查未发现大规模失败数据集或工业级失败反思方法论的论文；相邻的命中关乎失败检测~\cite{zhang2026foresight}。
+对两个语料的 L4 扫描返回 \textbf{0/33}，四条判据以结构化的方式落空：判据 (i) 三要素，仅 MiMo 满足；判据 (ii) 规模，MiMo 未披露；判据 (iii) 作为方法论的显式理论化，无任何厂商满足：DeepSeek 把整套装置表述为工程：``工程化数据与环境流水线的边际回报远超算法新颖性''~\cite{deepseek2026v41}；判据 (iv) 公开发布，无前沿满足。与 L4 失之交臂但最接近的，是 LEMA（要素大体齐备且已发布，但规模停留在 $10^4$ 量级、且处于主流配方之外）与 DeepSeek-V4.1-Flash（有组织的规模与根因归因，但未命名、未发布）。最后是程序性佐证：2026 年 8--10 月的 arXiv 复查未发现大规模失败数据集或工业级失败反思方法论的论文；相邻的命中关乎失败检测~\cite{zhang2026foresight}。
 
 \section{含义与局限}\label{sec:discussion}
 
